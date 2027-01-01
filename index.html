@@ -192,14 +192,6 @@
                         Oyna
                     </div>
 
-                    <!-- Upload Button Overlay (allows picking local image directly in preview) -->
-                    <label for="kurokaze-upload"
-                           onclick="event.stopPropagation();"
-                           title="Bilgisayarından görsel seç"
-                           class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/75 hover:bg-crimson/90 backdrop-blur-md border border-white/20 text-white text-[11px] font-semibold px-3.5 py-1.5 rounded-full cursor-pointer whitespace-nowrap shadow-lg">
-                        Görsel Seç
-                    </label>
-                    <input type="file" id="kurokaze-upload" accept="image/*" class="hidden" onclick="event.stopPropagation();">
                 </div>
 
                 <!-- Title Below Left Card -->
@@ -238,7 +230,6 @@
             const STORAGE_KEY = 'chai_games_kurokaze_img';
             const imgEl = document.getElementById('kurokaze-img');
             const svgEl = document.getElementById('kurokaze-svg');
-            const uploadInput = document.getElementById('kurokaze-upload');
 
             function showCustomImage(dataUrl) {
                 if (!dataUrl) return;
@@ -256,24 +247,6 @@
             } catch (e) {
                 console.warn('localStorage access failed:', e);
             }
-
-            // Handle new image selection
-            uploadInput.addEventListener('change', function(e) {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    const dataUrl = evt.target.result;
-                    showCustomImage(dataUrl);
-                    try {
-                        localStorage.setItem(STORAGE_KEY, dataUrl);
-                    } catch (err) {
-                        console.warn('Could not save image to localStorage:', err);
-                    }
-                };
-                reader.readAsDataURL(file);
-            });
         })();
     </script>
 
