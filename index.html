@@ -110,6 +110,15 @@
             filter: drop-shadow(0 2px 10px rgba(255, 117, 143, 0.35));
         }
 
+        /* Soft Secret Background Overlay */
+        #secret-bg-overlay {
+            opacity: 0;
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #secret-bg-overlay.active {
+            opacity: 1;
+        }
+
         /* Secret Panel Styles */
         .screw {
             width: 14px;
@@ -149,23 +158,15 @@
             animation: panelFall 1.15s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
             pointer-events: none;
         }
-
-        #secret-toast {
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-        }
-        #secret-toast.toast-hidden {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.5);
-            pointer-events: none;
-        }
-        #secret-toast.toast-visible {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-            pointer-events: auto;
-        }
     </style>
 </head>
 <body class="text-slate-100 font-sans antialiased flex flex-col items-center justify-center relative px-4 py-12 sm:py-16">
+
+    <!-- Soft Secret Background Layer -->
+    <div id="secret-bg-overlay" class="fixed inset-0 z-[5] pointer-events-none">
+        <img src="./secret-bg.jpg" alt="" class="w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-black/45"></div>
+    </div>
 
     <!-- Subtle background grid layer -->
     <div class="fixed inset-0 bg-grid pointer-events-none opacity-60"></div>
@@ -209,13 +210,6 @@
             <div class="screw bottom-2 left-2" data-screw="2" title="Sökmek için basılı tut"></div>
             <div class="screw bottom-2 right-2" data-screw="3" title="Sökmek için basılı tut"></div>
         </div>
-    </div>
-
-    <!-- Center Warning Alert Modal ("Coming soon") -->
-    <div id="secret-toast"
-         class="toast-hidden fixed top-1/2 left-1/2 z-50 px-8 py-5 rounded-2xl bg-[#0d111a]/95 backdrop-blur-xl border border-crimson/50 shadow-[0_24px_64px_rgba(0,0,0,0.85),0_0_32px_rgba(224,65,56,0.3)] flex items-center gap-3.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-crimson animate-pulse"></span>
-        <span class="text-xl sm:text-2xl font-bold tracking-wider text-white">Coming soon</span>
     </div>
 
     <!-- Main Container -->
@@ -320,9 +314,9 @@
             const screws = document.querySelectorAll('.screw');
             const cover = document.getElementById('secret-panel-cover');
             const secretBtn = document.getElementById('secret-btn');
-            const toast = document.getElementById('secret-toast');
+            const bgOverlay = document.getElementById('secret-bg-overlay');
             let removedCount = 0;
-            let toastTimer = null;
+            let bgTimer = null;
 
             screws.forEach(screw => {
                 let progress = 0;
@@ -369,14 +363,12 @@
             });
 
             secretBtn.addEventListener('click', () => {
-                clearTimeout(toastTimer);
-                toast.classList.remove('toast-hidden');
-                toast.classList.add('toast-visible');
+                clearTimeout(bgTimer);
+                bgOverlay.classList.add('active');
 
-                toastTimer = setTimeout(() => {
-                    toast.classList.remove('toast-visible');
-                    toast.classList.add('toast-hidden');
-                }, 4000);
+                bgTimer = setTimeout(() => {
+                    bgOverlay.classList.remove('active');
+                }, 3000);
             });
         })();
     </script>
