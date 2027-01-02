@@ -119,6 +119,16 @@
             opacity: 1;
         }
 
+        /* Hub title & cards soft blur/fade during secret mode (panel stays untouched) */
+        main {
+            transition: filter 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        body.secret-mode main {
+            filter: blur(8px);
+            opacity: 0.32;
+        }
+
         /* Secret Panel Styles */
         .screw {
             width: 14px;
@@ -365,9 +375,11 @@
             secretBtn.addEventListener('click', () => {
                 clearTimeout(bgTimer);
                 bgOverlay.classList.add('active');
+                document.body.classList.add('secret-mode');
 
                 bgTimer = setTimeout(() => {
                     bgOverlay.classList.remove('active');
+                    document.body.classList.remove('secret-mode');
                 }, 3000);
             });
         })();
